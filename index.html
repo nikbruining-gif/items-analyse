@@ -1352,6 +1352,59 @@
     .container { padding: 12px; }
   }
 
+  /* ===== Jaaroverzicht ===== */
+  .year-panel { background: white; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 30px; }
+  .year-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .year-head h3 { margin: 0; font-size: 20px; }
+  .year-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .year-chips button {
+    border: 1px solid #D9CFB9; background: white; color: #5C5D2A; font-weight: 700; font-size: 14px; font-family: inherit;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  }
+  .year-chips button:hover { background: #F5F0DC; }
+  .year-chips button.active { background: #5C5D2A; border-color: #5C5D2A; color: white; }
+  .year-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 18px 0 24px; }
+  .year-stat { background: #FAF6EC; border-radius: 10px; padding: 14px; min-width: 0; }
+  .year-stat .lbl { display: block; font-size: 12px; color: #7A6B5D; }
+  .year-stat .val { display: block; font-size: 22px; font-weight: 700; margin: 2px 0; white-space: nowrap; }
+  .year-stat .sub { display: block; font-size: 12px; color: #7A6B5D; }
+  .year-title { font-size: 16px; margin: 0 0 12px; display: flex; align-items: baseline; gap: 8px; }
+  .year-title span { font-size: 13px; font-weight: normal; color: #7A6B5D; }
+  .year-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin-bottom: 28px; }
+  .year-fact { border: 1px solid #E5DCC8; border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+  .year-fact .yf-body { min-width: 0; flex: 1; }
+  .year-fact .yf-lbl { font-size: 12px; font-weight: 600; color: #7A6B5D; }
+  .year-fact .yf-val { font-size: 15px; font-weight: 700; margin-top: 3px; overflow-wrap: anywhere; line-height: 1.3; }
+  .year-fact .yf-sub { font-size: 12px; color: #7A6B5D; margin-top: 3px; overflow-wrap: anywhere; line-height: 1.4; }
+  .year-fact > .top-foto { width: 60px; height: 60px; flex-shrink: 0; }
+  .yf-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; font-size: 12px; color: #7A6B5D; }
+  .year-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+  .year-grid .gallery-body { gap: 2px; padding: 10px 12px 12px; }
+  .year-grid .gallery-name { font-size: 13px; }
+  .year-amt { font-size: 13px; font-weight: 700; margin-top: auto; padding-top: 6px; }
+  .year-amt small { font-weight: 600; font-size: 12px; display: block; }
+  .year-section { margin-bottom: 28px; }
+  .year-more {
+    display: block; margin: 14px auto 0; border: 1px solid #D9CFB9; background: white; color: #5C5D2A; font-weight: 600;
+    font-size: 14px; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-family: inherit;
+  }
+  .year-more:hover { background: #F5F0DC; }
+  .year-empty { color: #7A6B5D; font-size: 14px; margin: 0; }
+  .year-missing { background: #FBF1E1; border: 1px solid #DDA890; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px; }
+  .year-missing summary { cursor: pointer; font-weight: 600; color: #8B3A1F; }
+  .year-missing p { margin: 10px 0 6px; }
+  .year-missing-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 220px; overflow-y: auto; }
+  .year-missing-list button { border: 1px solid #DDA890; background: white; color: #3D2F1F; border-radius: 14px; padding: 6px 11px; font-size: 13px; cursor: pointer; font-family: inherit; text-align: left; }
+  .year-note { font-size: 12px; color: #7A6B5D; margin: 0; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .year-panel { padding: 16px 14px; }
+    .year-stats { grid-template-columns: 1fr 1fr; }
+    .year-stat { padding: 12px; }
+    .year-stat .val { font-size: 18px; }
+    .year-facts { grid-template-columns: 1fr; }
+    .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  }
+
   .hidden { display: none !important; }
   .empty-state {
     padding: 60px;
@@ -1432,10 +1485,19 @@
     <div class="top-bar">
       <button class="top-toggle" id="topToggle">🏆 Top 10 lijsten tonen</button>
       <button class="top-toggle" id="trendToggle">📈 Verloop tonen</button>
+      <button class="top-toggle" id="yearToggle">🎉 Jaaroverzicht tonen</button>
       <button class="export-btn" id="exportBtn">💾 Download aangepaste CSV</button>
       <button class="cat-btn" id="catalogBtn" title="Lijst zonder prijzen en datums om met een koper te delen">🔗 Catalogus voor koper</button>
       <span class="unsaved-badge hidden" id="unsavedBadge">Niet-opgeslagen wijzigingen</span>
       <span class="cleaned-note hidden" id="cleanedNote"></span>
+    </div>
+
+    <div class="year-panel hidden" id="yearPanel">
+      <div class="year-head">
+        <h3 id="yearHeading">🎉 Jaaroverzicht</h3>
+        <div class="year-chips" id="yearChips" role="group" aria-label="Kies een jaar"></div>
+      </div>
+      <div id="yearContent"></div>
     </div>
 
     <div class="trend-panel hidden" id="trendPanel">
@@ -1758,7 +1820,7 @@
 <script>
   // App-versie. Wordt door checkForUpdate() vergeleken met de versie van de live pagina
   // op GitHub Pages — bij verschil verschijnt er een 'Nieuwe versie'-banner.
-  const APP_VERSION = '2026-11-24-catalogus';
+  const APP_VERSION = '2026-12-23-jaaroverzicht';
   // Foto's die in deze sessie naar GitHub zijn geüpload: bestandsnaam → lokale blob-URL.
   // Zo zie je ze meteen, ook als GitHub Pages nog niet bijgewerkt is.
   const localFotoPreviews = new Map();
@@ -1893,6 +1955,7 @@
     updateStats();
     renderTable();
     renderBundlesPanel();
+    renderYear();
   }
 
   function renderBundlesPanel() {
@@ -2007,6 +2070,7 @@
     updateStats();
     renderTable();
     renderExclusionsPanel();
+    renderYear();
   }
 
   function saveExclusions() {
@@ -2018,6 +2082,7 @@
     updateStats();
     renderTable();
     renderExclusionsPanel();
+    renderYear();
   }
 
   function renderExclusionsPanel() {
@@ -2416,6 +2481,7 @@
     renderExclusionsPanel();
     renderBundlesPanel();
     dashboard.classList.remove('hidden');
+    renderYear();
   }
 
   function populateFilters() {
@@ -3608,6 +3674,7 @@
     applyFilters();
     renderExclusionsPanel();
     renderBundlesPanel();
+    renderYear();
     closeEdit();
     rememberCurrentState(true); // bewerkingen ook onthouden op dit apparaat
   }
@@ -3820,6 +3887,265 @@
     const b = document.getElementById('catCopy');
     b.textContent = '✓ Gekopieerd';
     setTimeout(() => { b.textContent = 'Kopieer'; }, 1500);
+  }
+
+  // ===== Jaaroverzicht =====
+  // Kijkt naar de hele collectie (niet naar de filters), zonder bundel-rijen en uitgesloten items (🚫).
+  // Datums zijn alleen jaar + maand; tijd in bezit wordt daarom in hele maanden gerekend.
+  const YEAR_TILES = 12;             // aantal tegels voordat "Toon alle" verschijnt
+  let yearSel = null;
+  let yearShowAll = { buy: false, sell: false };
+  let yearMissingOpen = false;
+
+  function yearYm(d) {
+    const iso = toIsoDate(d);
+    if (!isYmDate(iso)) return '';
+    const m = Number(iso.slice(5));
+    return m >= 1 && m <= 12 ? iso : '';
+  }
+  function ymIndex(ym) { return Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5)) - 1; }
+  function yearEuro(n, plus) { return (n < 0 ? '-' : plus && n > 0 ? '+' : '') + formatEuro(Math.abs(n)); }
+  function yearPuzzels(n) { return n + ' puzzel' + (n === 1 ? '' : 's'); }
+  function durationText(n) {
+    if (n === 0) return 'in dezelfde maand';
+    if (n < 12) return n + (n === 1 ? ' maand' : ' maanden');
+    const y = Math.floor(n / 12), m = n % 12;
+    return 'ongeveer ' + y + ' jaar' + (m ? ' en ' + m + (m === 1 ? ' maand' : ' maanden') : '');
+  }
+  // Alle elementen met de hoogste score (gelijke stand telt mee)
+  function topTies(list, score) {
+    if (!list.length) return { value: null, items: [] };
+    const value = Math.max(...list.map(score));
+    return { value, items: list.filter(x => Math.abs(score(x) - value) < 0.005) };
+  }
+  function countBy(list, keyOf, amountOf) {
+    const map = new Map();
+    list.forEach(x => {
+      const k = keyOf(x); if (!k) return;
+      const e = map.get(k) || { key: k, count: 0, total: 0 };
+      e.count++; e.total += amountOf(x);
+      map.set(k, e);
+    });
+    return [...map.values()];
+  }
+
+  function yearItems() {
+    const byId = new Map(allRows.map(r => [rowId(r), r]));
+    return allRows.filter(r => !r._isBundleHeader && !excludedIds.has(rowId(r))).map(r => {
+      const h = r._bundleHeaderId && byId.get(r._bundleHeaderId);
+      const prijs = r._effectivePrijs !== undefined ? r._effectivePrijs : r.prijs;
+      return {
+        r, prijs, winst: r.waarde - prijs,
+        buy: yearYm(r.inkoopDatum) || (h ? yearYm(h.inkoopDatum) : ''),
+        sell: r.verkocht ? yearYm(r.verkoopDatum) : ''
+      };
+    });
+  }
+
+  function yearTotals(bought, sold) {
+    const sum = (l, f) => l.reduce((s, x) => s + f(x), 0);
+    return {
+      gekocht: bought.length, verkocht: sold.length,
+      uit: sum(bought, x => x.prijs), omzet: sum(sold, x => x.r.waarde), winst: sum(sold, x => x.winst)
+    };
+  }
+
+  function yearFotoHtml(r, cls) {
+    return fotoUrl(r.foto)
+      ? `<img class="${cls}" ${thumbImgAttrs(r.foto)} alt="${escapeHtml(r.naam)}" title="${escapeHtml(r.naam)}" loading="lazy" decoding="async">`
+      : `<span class="${cls} top-foto-empty" title="${escapeHtml(r.naam || 'Nog geen foto')}">📷</span>`;
+  }
+  function yearFact(label, value, sub, opts) {
+    opts = opts || {};
+    return `<div class="year-fact">${opts.item ? yearFotoHtml(opts.item.r, 'top-foto') : ''}<div class="yf-body">
+      <div class="yf-lbl">${label}</div><div class="yf-val">${escapeHtml(value)}</div>
+      ${sub ? `<div class="yf-sub">${escapeHtml(sub)}</div>` : ''}${opts.extra || ''}</div></div>`;
+  }
+
+  function buildYearFacts(year, items, bought, sold, now) {
+    const out = [];
+    const naam = x => x.r.naam || '(zonder naam)';
+    const month = ym => trendLabel(ym, 'month', false);
+    const names = l => l.length > 3 ? l.slice(0, 3).join(', ') + ' en ' + (l.length - 3) + ' andere' : l.join(l.length === 2 ? ' en ' : ', ');
+    const also = t => t.items.length > 1 ? ' · gedeeld met ' + (t.items.length - 1) + (t.items.length === 2 ? ' andere' : ' anderen') : '';
+    const itemFact = (label, t, sub) => {
+      const x = t.items[0];
+      out.push(yearFact(label, naam(x), sub(x) + also(t), { item: x }));
+    };
+    const route = x => formatEuro(x.prijs) + ' → ' + formatEuro(x.r.waarde);
+
+    // Beste deals
+    const winners = sold.filter(x => x.winst > 0);
+    if (winners.length) itemFact('🏆 Beste deal', topTies(winners, x => x.winst), x => yearEuro(x.winst, true) + ' winst · ' + route(x));
+    const pct = winners.filter(x => x.prijs > 0);
+    if (pct.length) itemFact('🚀 Hoogste winst in procenten', topTies(pct, x => x.winst / x.prijs),
+      x => '+' + Math.round(x.winst / x.prijs * 100).toLocaleString('nl-NL') + '% · ' + route(x));
+
+    // Duurste en goedkoopste aankoop
+    const paid = bought.filter(x => x.prijs > 0);
+    const buySub = x => formatEuro(x.prijs) + (x.r.merk ? ' · ' + x.r.merk : '') + (x.r._bundleHeaderId ? ' · bundel-aandeel' : '');
+    if (paid.length) itemFact('💸 Duurste aankoop', topTies(paid, x => x.prijs), buySub);
+    if (paid.length > 1) itemFact('🪙 Goedkoopste vondst', topTies(paid, x => -x.prijs), buySub);
+
+    // Merken
+    const brands = topTies(countBy(bought, x => x.r.merk, x => x.prijs), b => b.count);
+    if (brands.items.length) out.push(yearFact('❤️ Merk van het jaar', names(brands.items.map(b => b.key)),
+      brands.items.length === 1 ? yearPuzzels(brands.value) + ' gekocht voor ' + formatEuro(brands.items[0].total) : 'elk ' + yearPuzzels(brands.value) + ' gekocht'));
+    const firstBuy = items.reduce((a, x) => x.buy && (!a || x.buy < a) ? x.buy : a, '');
+    if (firstBuy && firstBuy.slice(0, 4) < year) {
+      // Merken waarvan een ander item eerder of zonder datum is gekocht, zijn niet (zeker) nieuw
+      const known = new Set(items.filter(x => !x.buy || x.buy.slice(0, 4) < year).map(x => x.r.merk));
+      const fresh = [...new Set(bought.map(x => x.r.merk).filter(m => m && !known.has(m)))].sort((a, b) => a.localeCompare(b, 'nl'));
+      if (fresh.length) out.push(yearFact('✨ Voor het eerst gekocht', fresh.join(', '), fresh.length + (fresh.length === 1 ? ' nieuw merk' : ' nieuwe merken')));
+    }
+
+    // Tijd in bezit, in hele maanden
+    const held = sold.filter(x => x.buy && x.sell >= x.buy).map(x => Object.assign({ months: ymIndex(x.sell) - ymIndex(x.buy) }, x));
+    if (held.length) {
+      const fast = topTies(held, x => -x.months), slow = topTies(held, x => x.months);
+      const n = -fast.value || 0;
+      const strip = fast.items.slice(0, 8).map(x => yearFotoHtml(x.r, 'top-foto')).join('') +
+        (fast.items.length > 8 ? '<span>+' + (fast.items.length - 8) + '</span>' : '');
+      out.push(yearFact('⚡ Snel weer weg',
+        fast.items.length === 1 ? naam(fast.items[0]) : yearPuzzels(fast.items.length),
+        n === 0 ? 'verkocht in dezelfde maand als gekocht' : 'verkocht na ' + durationText(n),
+        { extra: '<div class="yf-strip">' + strip + '</div>' }));
+      if (slow.value > n) itemFact('🐌 Langste adem', slow,
+        x => 'verkocht na ' + durationText(x.months) + ' (' + month(x.buy) + ' → ' + month(x.sell) + ')');
+    }
+
+    // Drukste maand en langste stilte
+    const act = {};
+    bought.forEach(x => { (act[x.buy] = act[x.buy] || { b: 0, s: 0 }).b++; });
+    sold.forEach(x => { (act[x.sell] = act[x.sell] || { b: 0, s: 0 }).s++; });
+    const busy = topTies(Object.keys(act).sort(), k => act[k].b + act[k].s);
+    if (busy.items.length) out.push(yearFact('📅 Drukste maand', names(busy.items.map(month)),
+      busy.items.length === 1 ? act[busy.items[0]].b + ' gekocht · ' + act[busy.items[0]].s + ' verkocht' : 'elk ' + busy.value + ' keer gekocht of verkocht'));
+    if (bought.length) {
+      const boughtIn = new Set(bought.map(x => Number(x.buy.slice(5))));
+      const from = firstBuy.slice(0, 4) === year ? Number(firstBuy.slice(5)) : 1;
+      // De lopende maand telt pas mee als er al iets gekocht is
+      const to = year === now.slice(0, 4) ? Math.max(Number(now.slice(5)) - 1, ...boughtIn) : 12;
+      let best = [], run = [];
+      for (let m = from; m <= to; m++) {
+        if (boughtIn.has(m)) run = []; else { run = run.concat(m); if (run.length > best.length) best = run; }
+      }
+      const mn = m => MONTHS_NL[m - 1];
+      if (best.length) out.push(yearFact('😴 Langst niets gekocht', best.length + (best.length === 1 ? ' maand' : ' maanden'),
+        best.length === 1 ? mn(best[0]) + ' ' + year : mn(best[0]) + ' t/m ' + mn(best[best.length - 1]) + ' ' + year));
+      else if (to > from) out.push(yearFact('🔥 Geen maand overgeslagen', 'Elke maand iets gekocht', mn(from) + ' t/m ' + mn(to) + ' ' + year));
+    }
+
+    // Platforms
+    const platform = (label, list, key, amount, verb) => {
+      const t = topTies(countBy(list, x => x.r[key], amount), p => p.count);
+      if (t.items.length) out.push(yearFact(label, names(t.items.map(p => p.key)),
+        t.items.length === 1 ? yearPuzzels(t.value) + ' ' + verb + ' voor ' + formatEuro(t.items[0].total) : 'elk ' + yearPuzzels(t.value) + ' ' + verb));
+    };
+    platform('🛒 Favoriet om te kopen', bought, 'inkoopPlatform', x => x.prijs, 'gekocht');
+    platform('🏷️ Favoriet om te verkopen', sold, 'verkoopPlatform', x => x.r.waarde, 'verkocht');
+
+    // Collectie
+    const net = bought.length - sold.length;
+    out.push(yearFact('📦 Je collectie', net === 0 ? 'Even groot gebleven' : yearPuzzels(Math.abs(net)) + (net > 0 ? ' erbij' : ' minder'),
+      bought.length + ' erbij · ' + sold.length + ' eraf'));
+
+    // Mijlpalen: welke puzzel het precies was is niet te zeggen, de maand wel
+    const isMilestone = n => n === 10 || n === 25 || (n >= 50 && n % 50 === 0);
+    const milestone = (field, verb) => {
+      const dates = items.map(x => x[field]).filter(Boolean).sort();
+      for (let i = dates.length - 1; i >= 0; i--) {
+        if (dates[i].slice(0, 4) === year && isMilestone(i + 1)) {
+          out.push(yearFact('🎯 Mijlpaal', 'Je ' + (i + 1) + 'e puzzel ' + verb, 'in ' + month(dates[i])));
+          return;
+        }
+      }
+    };
+    milestone('buy', 'gekocht');
+    milestone('sell', 'verkocht');
+    return out.join('');
+  }
+
+  function yearTile(x, kind) {
+    const r = x.r;
+    const photo = fotoUrl(r.foto)
+      ? `<img ${thumbImgAttrs(r.foto)} alt="${escapeHtml(r.naam)}" loading="lazy" decoding="async">`
+      : '<span class="gallery-photo-empty" title="Nog geen foto">📷</span>';
+    const amt = kind === 'buy' ? formatEuro(x.prijs)
+      : formatEuro(r.waarde) + `<small class="${x.winst >= 0 ? 'positive' : 'negative'}">${x.winst < 0 ? formatEuro(-x.winst) + ' verlies' : yearEuro(x.winst, true) + ' winst'}</small>`;
+    return `<div class="gallery-card"><div class="gallery-photo">${photo}
+        <div class="gallery-labels"><span class="gallery-label">${MONTHS_NL[Number(x[kind].slice(5)) - 1]}</span>${kind === 'buy' && r.verkocht ? '<span class="gallery-label sold">Verkocht</span>' : ''}</div></div>
+      <div class="gallery-body"><div class="gallery-name">${escapeHtml(r.naam)}</div><div class="gallery-brand">${escapeHtml(r.merk)}</div>
+      <div class="year-amt">${amt}</div></div></div>`;
+  }
+  function yearGallery(title, list, kind) {
+    const sorted = [...list].sort((a, b) => a[kind].localeCompare(b[kind]) || a.r._idx - b.r._idx);
+    const shown = yearShowAll[kind] ? sorted : sorted.slice(0, YEAR_TILES);
+    return `<div class="year-section"><h4 class="year-title">${title}<span>${yearPuzzels(list.length)}</span></h4>` +
+      (list.length ? `<div class="year-grid">${shown.map(x => yearTile(x, kind)).join('')}</div>`
+        : `<p class="year-empty">Dit jaar niets ${kind === 'buy' ? 'gekocht' : 'verkocht'}.</p>`) +
+      (list.length > YEAR_TILES ? `<button type="button" class="year-more" data-year-more="${kind}">${yearShowAll[kind] ? 'Minder tonen' : 'Toon alle ' + list.length + ' puzzels'}</button>` : '') +
+      '</div>';
+  }
+
+  function renderYear() {
+    const panel = document.getElementById('yearPanel');
+    if (panel.classList.contains('hidden')) return;
+    const el = document.getElementById('yearContent'), chips = document.getElementById('yearChips');
+    const d = new Date();
+    const now = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    const items = yearItems();
+    const years = [...new Set(items.flatMap(x => [x.buy, x.sell]).filter(Boolean).map(ym => ym.slice(0, 4)))].sort().reverse();
+    if (!years.includes(yearSel)) yearSel = years.includes(now.slice(0, 4)) ? now.slice(0, 4) : years[0] || null;
+    chips.innerHTML = years.map(y => `<button type="button" data-year="${y}" class="${y === yearSel ? 'active' : ''}" aria-pressed="${y === yearSel}">${y}</button>`).join('');
+    const isNow = yearSel === now.slice(0, 4);
+    document.getElementById('yearHeading').textContent = '🎉 Jaaroverzicht' + (yearSel ? ' ' + yearSel + (isNow ? ' tot nu toe' : '') : '');
+
+    // Items zonder (geldige) datum: aanklikbaar om aan te vullen
+    const noBuy = items.filter(x => !x.buy), noSell = items.filter(x => x.r.verkocht && !x.sell);
+    const missBtn = x => `<button type="button" data-year-edit="${escapeHtml(rowId(x.r))}">✏️ ${escapeHtml(x.r.naam || '(zonder naam)')}</button>`;
+    const missing = noBuy.length + noSell.length === 0 ? '' :
+      `<details class="year-missing" id="yearMissing"${yearMissingOpen ? ' open' : ''}><summary>Niet in een jaaroverzicht: ${[noBuy.length ? noBuy.length + ' zonder inkoopdatum' : '', noSell.length ? noSell.length + ' verkocht zonder verkoopdatum' : ''].filter(Boolean).join(', ')}</summary>` +
+      (noBuy.length ? `<p>Zonder inkoopdatum (tik om aan te vullen):</p><div class="year-missing-list">${noBuy.map(missBtn).join('')}</div>` : '') +
+      (noSell.length ? `<p>Verkocht zonder verkoopdatum (tik om aan te vullen):</p><div class="year-missing-list">${noSell.map(missBtn).join('')}</div>` : '') + '</details>';
+
+    if (!yearSel) {
+      el.innerHTML = '<p class="year-empty" style="margin:16px 0;">Nog geen puzzels met een inkoop- of verkoopdatum.</p>' + missing;
+    } else {
+      const inYear = (y, k, maxM) => items.filter(x => x[k] && x[k].slice(0, 4) === y && Number(x[k].slice(5)) <= maxM);
+      const bought = inYear(yearSel, 'buy', 12), sold = inYear(yearSel, 'sell', 12);
+      const cur = yearTotals(bought, sold);
+      // Het lopende jaar eerlijk vergelijken: met dezelfde maanden van vorig jaar
+      const prevY = String(Number(yearSel) - 1), maxM = isNow ? Number(now.slice(5)) : 12;
+      const prev = years.includes(prevY) ? yearTotals(inYear(prevY, 'buy', maxM), inYear(prevY, 'sell', maxM)) : null;
+      const prevLbl = (maxM === 12 ? '' : maxM === 1 ? 'jan ' : 'jan t/m ' + MONTHS_NL[maxM - 1] + ' ') + prevY;
+      const stat = (lbl, key, euro, cls) => {
+        const f = (n, plus) => euro ? yearEuro(n, plus) : (plus && n > 0 ? '+' : '') + n;
+        const diff = prev ? Math.round((cur[key] - prev[key]) * 100) / 100 : 0;
+        return `<div class="year-stat"><span class="lbl">${lbl}</span><span class="val ${cls || ''}">${f(cur[key], key === 'winst')}</span>` +
+          (prev ? `<span class="sub">${prevLbl}: ${f(prev[key])}${diff ? ' <span style="white-space:nowrap">(' + f(diff, true) + ')</span>' : ' (gelijk)'}</span>` : '') + '</div>';
+      };
+      el.innerHTML = '<div class="year-stats">' + stat('Gekocht', 'gekocht') + stat('Verkocht', 'verkocht') + stat('Uitgegeven', 'uit', true) +
+        stat('Verdiend (verkoopprijzen)', 'omzet', true) + stat('Winst op verkochte puzzels', 'winst', true, cur.winst >= 0 ? 'positive' : 'negative') + '</div>' +
+        `<h4 class="year-title">Feitjes van ${yearSel}</h4><div class="year-facts">${buildYearFacts(yearSel, items, bought, sold, now)}</div>` +
+        yearGallery('🛍️ Gekocht', bought, 'buy') + yearGallery('💶 Verkocht', sold, 'sell') + missing +
+        '<p class="year-note">Kijkt naar je hele collectie; de filters hieronder tellen hier niet mee. Winst telt in het jaar van verkoop. Bundelprijzen zijn verdeeld over de puzzels.' +
+        (excludedIds.size ? ' Uitgesloten items (🚫) tellen niet mee.' : '') + '</p>';
+    }
+
+    el.querySelectorAll('img[data-foto-url]').forEach(img => {
+      img.addEventListener('click', () => openLightbox(img.dataset.fotoUrl));
+      img.addEventListener('error', () => {
+        const ph = document.createElement('span');
+        ph.className = img.classList.contains('top-foto') ? 'top-foto top-foto-empty' : 'gallery-photo-empty';
+        ph.title = 'Foto niet gevonden';
+        ph.textContent = '📷';
+        img.replaceWith(ph);
+      }, { once: true });
+    });
+    const det = document.getElementById('yearMissing');
+    if (det) det.addEventListener('toggle', () => { yearMissingOpen = det.open; });
+    manageImages();
   }
 
   // ===== Top 10 rankings =====
@@ -4127,6 +4453,31 @@
     trendResizeTimer = setTimeout(() => {
       if (!document.getElementById('trendPanel').classList.contains('hidden')) renderTrend();
     }, 150);
+  });
+
+  // Jaaroverzicht
+  document.getElementById('yearToggle').addEventListener('click', () => {
+    const hidden = document.getElementById('yearPanel').classList.toggle('hidden');
+    document.getElementById('yearToggle').textContent = hidden ? '🎉 Jaaroverzicht tonen' : '🎉 Jaaroverzicht verbergen';
+    if (!hidden) renderYear();
+  });
+  document.getElementById('yearPanel').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.year) {
+      yearSel = btn.dataset.year;
+      yearShowAll = { buy: false, sell: false };
+      renderYear();
+    } else if (btn.dataset.yearMore) {
+      const kind = btn.dataset.yearMore;
+      yearShowAll[kind] = !yearShowAll[kind];
+      renderYear();
+      // Na inklappen niet ergens onderaan de pagina achterblijven
+      if (!yearShowAll[kind]) {
+        const again = document.querySelector('[data-year-more="' + kind + '"]');
+        if (again) again.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+    } else if (btn.dataset.yearEdit) openEdit(btn.dataset.yearEdit);
   });
 
   // Top 10 toggle
